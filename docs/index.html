@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Quick reference for Map Studio, in English and Croatian.">
+<meta name="color-scheme" content="light dark">
+<title>Map Studio Handbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#f3f5f2; --card:#ffffff; --ink:#1c221f; --mid:#5c6a63;
+    --faint:#dfe4df; --accent:#2f6f92; --accent-soft:#e4eef4;
+    --shadow:0 1px 2px rgba(28,34,31,.05), 0 8px 24px -16px rgba(28,34,31,.25);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#14181a; --card:#1b2124; --ink:#e7ece9; --mid:#93a29b;
+      --faint:#2b3336; --accent:#78b6d8; --accent-soft:#1e2c34;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#14181a; --card:#1b2124; --ink:#e7ece9; --mid:#93a29b;
+    --faint:#2b3336; --accent:#78b6d8; --accent-soft:#1e2c34;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+    font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:44rem;margin:0 auto;
+    padding:clamp(2.25rem,6vw,4.5rem) clamp(1.25rem,5vw,2rem) 6rem;
+    display:flex;flex-direction:column;gap:3rem}
+
+  .masthead{display:flex;flex-direction:column;gap:.6rem}
+  .toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+  .eyebrow{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.7rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--mid);padding-top:.35rem}
+  h1{font-family:Archivo,system-ui,sans-serif;font-weight:700;
+    font-size:clamp(2rem,5.5vw,2.7rem);letter-spacing:-.02em;line-height:1.06;
+    margin:0;text-wrap:balance}
+  .lede{margin:0;color:var(--mid);font-size:1.06rem;max-width:36rem}
+
+  .langpick{display:flex;flex:none;border:1px solid var(--faint);border-radius:8px;
+    overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+  .langpick button{appearance:none;border:0;background:transparent;cursor:pointer;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;font-weight:500;
+    letter-spacing:.08em;color:var(--mid);padding:.45rem .7rem}
+  .langpick button + button{border-left:1px solid var(--faint)}
+  .langpick button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+  .langpick button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  .edition{display:none;flex-direction:column;gap:3rem}
+  .edition.on{display:flex}
+
+  section{display:flex;flex-direction:column;gap:1.1rem}
+  h2{font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:1.3rem;
+    letter-spacing:-.01em;margin:0;padding-bottom:.55rem;
+    border-bottom:1px solid var(--faint);text-wrap:balance}
+  p{margin:0}
+  b,strong{font-weight:600}
+
+  ol.steps{list-style:none;margin:0;padding:0;
+    display:flex;flex-direction:column;gap:.85rem;counter-reset:step}
+  ol.steps li{counter-increment:step;display:grid;grid-template-columns:1.6rem 1fr;
+    gap:.85rem;align-items:baseline}
+  ol.steps li::before{content:counter(step);
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;font-weight:500;
+    color:var(--accent);text-align:right;padding-top:.15rem}
+
+  dl.tabs{margin:0;display:flex;flex-direction:column;gap:.7rem}
+  dl.tabs>div{display:grid;grid-template-columns:6.5rem 1fr;gap:.9rem;align-items:baseline}
+  dl.tabs dt{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;
+    font-weight:500;letter-spacing:.02em;color:var(--accent);padding-top:.18rem}
+  dl.tabs dd{margin:0;color:var(--ink)}
+  dl.tabs dd span{color:var(--mid)}
+
+  .tablewrap{overflow-x:auto;border:1px solid var(--faint);border-radius:10px;
+    background:var(--card);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.95rem}
+  th,td{text-align:left;padding:.72rem .95rem;border-bottom:1px solid var(--faint);
+    vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  th{font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:.72rem;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--mid)}
+  td.path{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.79rem;
+    line-height:1.5;color:var(--accent);white-space:nowrap}
+
+  ul.keys{margin:0;padding:0;list-style:none;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.15rem 1.75rem}
+  ul.keys li{display:flex;align-items:baseline;gap:.6rem;padding:.42rem 0;
+    border-bottom:1px dotted var(--faint);font-size:.95rem}
+  kbd{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.74rem;font-weight:500;
+    background:var(--accent-soft);color:var(--accent);border-radius:5px;
+    padding:.2rem .45rem;white-space:nowrap;flex:none}
+  ul.keys li span{color:var(--mid)}
+
+  ul.notes{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.8rem}
+  ul.notes li{padding-left:1.05rem;position:relative}
+  ul.notes li::before{content:"";position:absolute;left:0;top:.65em;width:.4rem;height:.4rem;
+    border-radius:50%;background:var(--accent);opacity:.55}
+
+  footer{color:var(--mid);font-size:.85rem;border-top:1px solid var(--faint);padding-top:1.25rem}
+  a{color:var(--accent)}
+  @media (max-width:34rem){
+    dl.tabs>div{grid-template-columns:1fr;gap:.1rem}
+    dl.tabs dt{padding-top:0}
+    .toprow{flex-direction:column-reverse;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div class="toprow">
+      <div class="eyebrow">Map Studio · quick reference</div>
+      <div class="langpick" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="hr" aria-pressed="false">HR</button>
+      </div>
+    </div>
+    <h1>Map Studio Handbook</h1>
+  </div>
+<div class="edition on" id="ed-en" lang="en">
+  <div class="masthead">
+    <p class="lede">A browser map editor for OpenStreetMap vector tiles. Open the HTML file, edit the map, export a PNG. Everything you need fits on this page.</p>
+  </div>
+  <section>
+    <h2>The five-minute version</h2>
+    <ol class="steps">
+      <li><span>Find your place. Type an address in the search box, or paste coordinates like <b>45.815, 15.982</b>.</span></li>
+      <li><span>Tidy up. On <b>Layers</b>, switch off the chips you don't want — house numbers, POI icons, boundaries.</span></li>
+      <li><span>Pick what matters. On <b>Select</b>, click a label or POI. Shift-click to add more.</span></li>
+      <li><span>Make it yours. On <b>Groups</b>, press <b>New group</b>, then set the font, size and colour for just those picks.</span></li>
+      <li><span>Export. On <b>Export</b>, choose a size, leave density at 2×, press <b>Export PNG</b>.</span></li>
+    </ol>
+  </section>
+  <section>
+    <h2>What each tab is for</h2>
+    <dl class="tabs">
+      <div><dt>Layers</dt><dd>What appears on the map at all. <span>Categories on top, every individual style layer underneath.</span></dd></div>
+      <div><dt>Select</dt><dd>Choosing individual things. <span>Click, Shift-click, Shift-drag a box, or tick names in the in-view list.</span></dd></div>
+      <div><dt>Groups</dt><dd>Styling only what you chose. <span>Your picks get their own layer, so nothing else moves.</span></dd></div>
+      <div><dt>Labels</dt><dd>Label text across the whole map. <span>Renames, language, and icons-without-text.</span></dd></div>
+      <div><dt>Type</dt><dd>Fonts for a whole category. <span>All street names, all place names, all POI labels.</span></dd></div>
+      <div><dt>Color</dt><dd>The map's palette. <span>Water, land, roads, buildings — plus six ready-made looks.</span></dd></div>
+      <div><dt>Free</dt><dd>Labels you place yourself. <span>Drag them, rotate them, give them any font.</span></dd></div>
+      <div><dt>Export</dt><dd>Getting it out. <span>High-resolution PNG, and a project file that saves every edit.</span></dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Changing a label: which route?</h2>
+    <p>This is the one thing worth learning. The same edit lives in four different places depending on how wide you want it to reach.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>You want to change</th><th>Go here</th></tr></thead>
+      <tbody>
+        <tr><td>Every "Main Street" on the map</td><td class="path">Labels → Add a rename</td></tr>
+        <tr><td>All street names at once</td><td class="path">Type → Road &amp; street labels</td></tr>
+        <tr><td>This one label, and only this one</td><td class="path">Select it → Groups →<br>Style this one alone</td></tr>
+        <tr><td>This one label, moved somewhere else</td><td class="path">Select it → Detach →<br>Free</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>Working with groups</h2>
+    <ul class="notes">
+      <li><span>A group is a set of features you picked. It gets its own layer, so restyling it never touches anything else on the map.</span></li>
+      <li><span>The group's style is the starting point. Click any member in the list to override just that one — anything left on <b>auto</b> keeps following the group.</span></li>
+      <li><span><b>Draw order</b> decides whether the group sits with its layer, on top of everything, or under all the labels.</span></li>
+      <li><span><b>Ignore layer visibility</b> is the trick worth remembering: switch every POI label off on the Layers tab, and your eight chosen ones stay.</span></li>
+      <li><span><b>Always place</b> stops a label you care about from being dropped when the map gets crowded.</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Keyboard and mouse</h2>
+    <ul class="keys">
+      <li><kbd>Click</kbd><span>select one feature</span></li>
+      <li><kbd>Shift-click</kbd><span>add to the selection</span></li>
+      <li><kbd>Shift-drag</kbd><span>select everything in a box</span></li>
+      <li><kbd>Alt-click</kbd><span>hide a feature outright</span></li>
+      <li><kbd>Esc</kbd><span>clear selection, leave a mode</span></li>
+      <li><kbd>Cmd / Ctrl + Z</kbd><span>undo</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Good to know</h2>
+    <ul class="notes">
+      <li><span>The map tiles come from the internet, so you need a connection. Everything else runs locally in the page.</span></li>
+      <li><span>Your work saves itself in the browser and survives a reload. To keep it properly, or move it to another machine, use <b>Save .json</b> on the Export tab.</span></li>
+      <li><span>Groups deliberately ignore the Type and Color tabs. That's what makes them an override — change the palette and your groups stay as you set them.</span></li>
+      <li><span>Detaching a street name turns it into straight text. It loses the curve along the road, so restyle it in a group instead if you want to keep that.</span></li>
+      <li><span>Renaming or hiding by name reaches every feature with that name. Usually what you want for a street; occasionally not.</span></li>
+      <li><span>Keep the attribution on anything you publish — the data is © OpenStreetMap contributors.</span></li>
+    </ul>
+  </section>
+  <footer>Map data © OpenStreetMap contributors, served by OpenFreeMap using the OpenMapTiles schema. Rendering by MapLibre GL JS, bundled inside the file.</footer>
+</div>
+<div class="edition" id="ed-hr" lang="hr">
+  <div class="masthead">
+    <p class="lede">Uređivač karata u pregledniku, za OpenStreetMap vektorske pločice. Otvori HTML datoteku, uredi kartu, izvezi PNG. Sučelje je na engleskom, pa su nazivi kartica i gumba ostavljeni u originalu.</p>
+  </div>
+  <section>
+    <h2>U pet minuta</h2>
+    <ol class="steps">
+      <li><span>Nađi lokaciju. Upiši adresu u polje za pretraživanje ili zalijepi koordinate, npr. <b>45.815, 15.982</b>.</span></li>
+      <li><span>Počisti kartu. Na kartici <b>Layers</b> isključi ono što ti ne treba — kućne brojeve, POI ikone, granice.</span></li>
+      <li><span>Odaberi što je važno. Na kartici <b>Select</b> klikni oznaku ili POI. Shift-klik dodaje još.</span></li>
+      <li><span>Postavi svoj stil. Na kartici <b>Groups</b> pritisni <b>New group</b>, pa podesi font, veličinu i boju samo za te odabrane objekte.</span></li>
+      <li><span>Izvezi. Na kartici <b>Export</b> odaberi dimenzije, gustoću ostavi na 2× i pritisni <b>Export PNG</b>.</span></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Čemu služi koja kartica</h2>
+    <dl class="tabs">
+      <div><dt>Layers</dt><dd>Što se uopće prikazuje na karti. <span>Kategorije na vrhu, svi pojedinačni slojevi stila ispod.</span></dd></div>
+      <div><dt>Select</dt><dd>Odabir pojedinačnih objekata. <span>Klik, Shift-klik, Shift-povuci okvir ili kvačice u popisu vidljivog.</span></dd></div>
+      <div><dt>Groups</dt><dd>Stiliziranje samo onoga što si odabrao. <span>Odabir dobiva vlastiti sloj, pa se ostatak karte ne mijenja.</span></dd></div>
+      <div><dt>Labels</dt><dd>Tekst oznaka na cijeloj karti. <span>Preimenovanja, jezik i ikone bez teksta.</span></dd></div>
+      <div><dt>Type</dt><dd>Fontovi za cijelu kategoriju. <span>Sva imena ulica, sva imena mjesta, sve POI oznake.</span></dd></div>
+      <div><dt>Color</dt><dd>Paleta karte. <span>Voda, kopno, ceste, zgrade — plus šest gotovih izgleda.</span></dd></div>
+      <div><dt>Free</dt><dd>Oznake koje sam postavljaš. <span>Povuci ih, rotiraj, daj im bilo koji font.</span></dd></div>
+      <div><dt>Export</dt><dd>Kako to izvući. <span>PNG u visokoj rezoluciji i datoteka projekta koja pamti sve izmjene.</span></dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Mijenjanje oznake: kojim putem?</h2>
+    <p>Ovo je jedina stvar koju vrijedi zapamtiti. Ista izmjena živi na četiri različita mjesta, ovisno o tome koliko široko treba djelovati.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Želiš promijeniti</th><th>Idi na</th></tr></thead>
+      <tbody>
+        <tr><td>Svaku "Ilicu" na karti</td><td class="path">Labels → Add a rename</td></tr>
+        <tr><td>Sva imena ulica odjednom</td><td class="path">Type → Road &amp; street labels</td></tr>
+        <tr><td>Samo ovu jednu oznaku</td><td class="path">Odaberi je → Groups →<br>Style this one alone</td></tr>
+        <tr><td>Ovu oznaku, premještenu drugdje</td><td class="path">Odaberi je → Detach →<br>Free</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>Rad s grupama</h2>
+    <ul class="notes">
+      <li><span>Grupa je skup objekata koje si odabrao. Dobiva vlastiti sloj, pa njezino stiliziranje nikad ne dira ostatak karte.</span></li>
+      <li><span>Stil grupe je početna točka. Klikni bilo kojeg člana u popisu da mu zadaš izuzetak — sve što ostane na <b>auto</b> nastavlja slijediti grupu.</span></li>
+      <li><span><b>Draw order</b> određuje stoji li grupa uz svoj sloj, iznad svega ili ispod svih oznaka.</span></li>
+      <li><span><b>Ignore layer visibility</b> je trik koji vrijedi pamtiti: isključi sve POI oznake na kartici Layers, a tvojih osam odabranih ostaje.</span></li>
+      <li><span><b>Always place</b> sprječava da oznaka koja ti je važna ispadne kad karta postane pretrpana.</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Tipkovnica i miš</h2>
+    <ul class="keys">
+      <li><kbd>Klik</kbd><span>odabir jednog objekta</span></li>
+      <li><kbd>Shift-klik</kbd><span>dodavanje u odabir</span></li>
+      <li><kbd>Shift-povuci</kbd><span>odabir svega u okviru</span></li>
+      <li><kbd>Alt-klik</kbd><span>sakrij objekt</span></li>
+      <li><kbd>Esc</kbd><span>očisti odabir, izađi iz načina rada</span></li>
+      <li><kbd>Cmd / Ctrl + Z</kbd><span>poništi</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Dobro je znati</h2>
+    <ul class="notes">
+      <li><span>Pločice karte dolaze s interneta, pa treba veza. Sve ostalo radi lokalno u pregledniku.</span></li>
+      <li><span>Rad se sam sprema u pregledniku i preživi osvježavanje stranice. Za pravo čuvanje ili prijenos na drugo računalo koristi <b>Save .json</b> na kartici Export.</span></li>
+      <li><span>Grupe namjerno ignoriraju kartice Type i Color. Upravo ih to čini izuzetkom — promijeni paletu i grupe ostaju kako si ih postavio.</span></li>
+      <li><span>Odvajanje imena ulice pretvara ga u ravan tekst. Gubi zavijanje uz cestu, pa ga radije stiliziraj u grupi ako to želiš zadržati.</span></li>
+      <li><span>Preimenovanje ili skrivanje po imenu djeluje na svaki objekt s tim imenom. Obično je to ono što želiš za ulicu; ponekad nije.</span></li>
+      <li><span>Ostavi navođenje izvora na svemu što objaviš — podaci su © OpenStreetMap contributors.</span></li>
+    </ul>
+  </section>
+  <footer>Podaci karte © OpenStreetMap contributors, posluženi preko OpenFreeMapa uz OpenMapTiles shemu. Prikaz radi MapLibre GL JS, ugrađen u datoteku.</footer>
+</div>
+</div>
+<script>
+(function(){
+  var TITLES = {"en": {"title": "Map Studio Handbook", "eyebrow": "Map Studio · quick reference"}, "hr": {"title": "Map Studio priručnik", "eyebrow": "Map Studio · kratki priručnik"}};
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.langpick button'));
+  var h1 = document.querySelector('h1');
+  var eyebrow = document.querySelector('.eyebrow');
+  function pick(code){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===code ? 'true':'false'); });
+    Array.prototype.slice.call(document.querySelectorAll('.edition')).forEach(function(ed){
+      ed.classList.toggle('on', ed.id==='ed-'+code);
+    });
+    if(TITLES[code]){ h1.textContent=TITLES[code].title; eyebrow.textContent=TITLES[code].eyebrow; }
+    try{ localStorage.setItem('mapstudio.docLang', code); }catch(e){}
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ pick(b.dataset.lang); }); });
+  var start = null;
+  try{ start = localStorage.getItem('mapstudio.docLang'); }catch(e){}
+  if(!start || !TITLES[start]){
+    start = (navigator.language||'').toLowerCase().indexOf('hr')===0 ? 'hr' : 'en';
+  }
+  if(start !== 'en') pick(start);
+})();
+</script>
+</body>
+</html>
